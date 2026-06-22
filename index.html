@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b4aa2" />
+    <meta
+      name="description"
+      content="Convite interativo de aniversário do Bernardo com tema Pokémon e confirmação de presença."
+    />
+    <title>Convite Pokémon do Bernardo</title>
+    <link rel="preload" href="assets/pokemon-clean/pokemon-logo.png" as="image" />
+    <link rel="preload" href="assets/bernardo/hero-bernardo.jpeg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="energyCanvas" class="energy-canvas" aria-hidden="true"></canvas>
+
+    <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+      <div class="intro__field" aria-hidden="true">
+        <span class="intro__bolt intro__bolt--one"></span>
+        <span class="intro__bolt intro__bolt--two"></span>
+        <span class="intro__bolt intro__bolt--three"></span>
+      </div>
+
+      <div class="intro__panel">
+        <img class="intro__logo" src="assets/pokemon-clean/pokemon-logo.png" alt="Pokémon" />
+        <p class="intro__kicker">Convite especial desbloqueado</p>
+        <h1 id="introTitle">Bernardo chama você para a jornada</h1>
+        <p class="intro__copy">
+          Toque na Pokébola para abrir a experiência, liberar a abertura e confirmar presença.
+        </p>
+
+        <button class="catch-button" id="startExperience" type="button">
+          <span class="catch-button__ball" aria-hidden="true">
+            <span></span>
+          </span>
+          <span>Abrir convite</span>
+        </button>
+
+        <button class="quiet-button" id="startQuiet" type="button">Entrar sem som</button>
+      </div>
+    </div>
+
+    <header class="topbar" aria-label="Controles do convite">
+      <a class="topbar__brand" href="#hero" aria-label="Voltar ao topo">
+        <span class="mini-ball" aria-hidden="true"></span>
+        <span>Bernardo</span>
+      </a>
+
+      <nav class="topbar__actions" aria-label="Ações rápidas">
+        <a href="#rsvp" class="topbar__link">Confirmar</a>
+        <button class="icon-button" id="soundToggle" type="button" aria-pressed="false">
+          <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="sr-only">Ativar som</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="hero">
+      <section class="hero-section section">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          src="assets/media/pokemon-opening.mp4"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/bernardo/hero-bernardo.jpeg"
+        ></video>
+
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="speed-field" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <img
+          class="pokemon-float pokemon-float--ash"
+          src="assets/pokemon-clean/ash-pikachu.png"
+          alt=""
+          loading="eager"
+          aria-hidden="true"
+        />
+        <img
+          class="pokemon-float pokemon-float--charizard"
+          src="assets/pokemon-clean/charizard.png"
+          alt=""
+          loading="eager"
+          aria-hidden="true"
+        />
+        <img
+          class="pokemon-float pokemon-float--zapdos"
+          src="assets/pokemon-clean/zapdos.png"
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+        />
+
+        <div class="hero-content">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Convite de aniversário</p>
+            <img class="pokemon-logo" src="assets/pokemon-clean/pokemon-logo.png" alt="Pokémon" />
+            <h2>Bernardo</h2>
+            <p class="hero-subtitle">
+              Uma missão especial foi aberta. Entre na equipe, carregue sua energia e confirme
+              presença na lista dos treinadores.
+            </p>
+
+            <div class="hero-actions">
+              <a class="primary-button" href="#rsvp">
+                <span class="button-spark" aria-hidden="true"></span>
+                Confirmar presença
+              </a>
+              <a class="secondary-button" href="#party-details">Ver data</a>
+            </div>
+          </div>
+
+          <div class="trainer-stage reveal" data-tilt>
+            <div class="trainer-card" aria-label="Cartão de treinador do Bernardo">
+              <div class="trainer-card__shine" aria-hidden="true"></div>
+              <div class="trainer-card__top">
+                <span>Treinador do dia</span>
+                <strong>XP MAX</strong>
+              </div>
+              <div class="trainer-card__portrait">
+                <img src="assets/bernardo/hero-bernardo.jpeg" alt="Bernardo sorrindo" />
+              </div>
+              <div class="trainer-card__bottom">
+                <span>Bernardo</span>
+                <small>Especialidade: alegria em campo</small>
+              </div>
+            </div>
+            <div class="power-ring power-ring--one" aria-hidden="true"></div>
+            <div class="power-ring power-ring--two" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mission-section section" id="mission">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Mapa da jornada</p>
+          <h2>Quatro fases para uma festa lendária</h2>
+        </div>
+
+        <div class="mission-grid">
+          <article class="mission-card reveal">
+            <span class="mission-card__index">01</span>
+            <h3>Entrada dos treinadores</h3>
+            <p>Chegue com energia, escolha seu modo de aventura e prepare o melhor sorriso.</p>
+          </article>
+          <article class="mission-card reveal">
+            <span class="mission-card__index">02</span>
+            <h3>Captura de doces</h3>
+            <p>Uma rota cheia de sabores, brincadeiras e momentos para guardar na memória.</p>
+          </article>
+          <article class="mission-card reveal">
+            <span class="mission-card__index">03</span>
+            <h3>Batalha de diversão</h3>
+            <p>Times reunidos, risadas no máximo e aquela energia de final de campeonato.</p>
+          </article>
+          <article class="mission-card reveal">
+            <span class="mission-card__index">04</span>
+            <h3>Parabéns especial</h3>
+            <p>A fase final é cantar forte e celebrar o Bernardo como protagonista da jornada.</p>
+          </article>
+        </div>
+
+        <div class="duel-strip reveal" aria-label="Destaques visuais Pokémon">
+          <img src="assets/pokemon-clean/rayquaza.png" alt="" loading="lazy" aria-hidden="true" />
+          <div>
+            <p>Energia de batalha ativada</p>
+            <strong>Modo aniversário: lendário</strong>
+          </div>
+          <img src="assets/pokemon-clean/groudon.png" alt="" loading="lazy" aria-hidden="true" />
+        </div>
+      </section>
+
+      <section class="details-section section" id="party-details">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Data da festa</p>
+          <h2>Domingo, 05/07/2026</h2>
+        </div>
+
+        <div class="party-details reveal" aria-label="Informações da festa">
+          <div class="party-details__date" aria-hidden="true">
+            <span>05</span>
+            <strong>JUL</strong>
+          </div>
+          <div class="party-details__copy">
+            <p>A jornada de aniversário do Bernardo acontece no domingo.</p>
+            <strong>Horário e local serão enviados pelo WhatsApp.</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section section" id="memories">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Álbum do treinador</p>
+          <h2>Momentos do Bernardo em modo aventura</h2>
+        </div>
+
+        <div class="gallery-track" aria-label="Galeria de fotos do Bernardo">
+          <article class="memory-card reveal">
+            <img src="assets/bernardo/rockstar-bernardo.jpeg" alt="Bernardo fazendo gesto divertido" loading="lazy" />
+            <div><span>Energia</span><strong>Estilo campeão</strong></div>
+          </article>
+          <article class="memory-card reveal">
+            <img src="assets/bernardo/bike-bernardo.jpeg" alt="Bernardo em uma bicicleta" loading="lazy" />
+            <div><span>Aventura</span><strong>Rota sobre rodas</strong></div>
+          </article>
+          <article class="memory-card reveal">
+            <img src="assets/bernardo/soccer-bernardo.jpeg" alt="Bernardo com uniforme de futebol" loading="lazy" />
+            <div><span>Time</span><strong>Camisa dez</strong></div>
+          </article>
+          <article class="memory-card reveal">
+            <img src="assets/bernardo/cake-bernardo.jpeg" alt="Bernardo ao lado do bolo de aniversário" loading="lazy" />
+            <div><span>Festa</span><strong>Parabéns em campo</strong></div>
+          </article>
+          <article class="memory-card reveal">
+            <img src="assets/bernardo/pool-bernardo.jpeg" alt="Bernardo na piscina" loading="lazy" />
+            <div><span>Água</span><strong>Treino aquático</strong></div>
+          </article>
+          <article class="memory-card reveal">
+            <img src="assets/bernardo/game-bernardo.jpeg" alt="Bernardo brincando com um jogo de peças" loading="lazy" />
+            <div><span>Estratégia</span><strong>Mestre das peças</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="rsvp-section section" id="rsvp">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Confirmação de presença</p>
+          <h2>Escolha sua resposta para a equipe do Bernardo</h2>
+        </div>
+
+        <form class="rsvp-form reveal" id="rsvpForm" novalidate>
+          <fieldset class="attendance-toggle" aria-label="Resposta de presença">
+            <legend>Você vai participar?</legend>
+            <button class="attendance-option is-selected" type="button" data-attendance="yes" aria-pressed="true">
+              Vou nessa
+            </button>
+            <button class="attendance-option" type="button" data-attendance="no" aria-pressed="false">
+              Não consigo ir
+            </button>
+          </fieldset>
+
+          <input type="hidden" name="attendance" id="attendanceInput" value="yes" />
+
+          <label class="field">
+            <span>Nome do convidado</span>
+            <input
+              id="guestName"
+              name="guest_name"
+              type="text"
+              autocomplete="name"
+              minlength="2"
+              maxlength="80"
+              required
+              placeholder="Digite seu nome"
+            />
+          </label>
+
+          <label class="field">
+            <span>WhatsApp</span>
+            <input
+              id="guestPhone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="20"
+              required
+              placeholder="DDD + número"
+            />
+          </label>
+
+          <label class="field" id="partySizeField">
+            <span>Quantidade de pessoas</span>
+            <select id="partySize" name="party_size" required>
+              <option value="1">1 pessoa</option>
+              <option value="2">2 pessoas</option>
+              <option value="3">3 pessoas</option>
+              <option value="4">4 pessoas</option>
+              <option value="5">5 pessoas</option>
+              <option value="6">6 pessoas</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Recado para o Bernardo</span>
+            <textarea
+              id="guestMessage"
+              name="message"
+              rows="4"
+              maxlength="240"
+              placeholder="Escreva uma mensagem curta"
+            ></textarea>
+          </label>
+
+          <button class="submit-button" id="submitRsvp" type="submit">
+            <span class="submit-button__idle">Enviar confirmação</span>
+            <span class="submit-button__loading">Enviando sinal</span>
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Registro conectado ao Google Sheets via Apps Script.</p>
+      <button class="share-button" id="shareInvite" type="button">Compartilhar convite</button>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
